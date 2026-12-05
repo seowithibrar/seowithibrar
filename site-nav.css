@@ -1,0 +1,69 @@
+/* Main navigation: Home | About | SEO Services | Industries | Locations | Blog | Contact */
+.site-header .nav-menu { gap: 22px; }
+.site-header .nav-menu .nav-link { white-space: nowrap; }
+.nav-dd { position: relative; display: flex; align-items: center; }
+.nav-dd-toggle {
+  display: inline-flex; align-items: center; gap: 6px; min-height: 44px;
+  background: none; border: 0; padding: 0; cursor: pointer; text-transform: uppercase;
+}
+.nav-dd-toggle::after {
+  content: ""; width: 6px; height: 6px; margin-top: -3px;
+  border-right: 2px solid currentColor; border-bottom: 2px solid currentColor;
+  transform: rotate(45deg); transition: transform .2s ease;
+}
+.nav-dd.is-open .nav-dd-toggle::after { transform: rotate(225deg); margin-top: 3px; }
+.nav-dd-panel {
+  position: absolute; top: 100%; left: -16px; min-width: 290px; margin: 0; padding: 8px;
+  list-style: none; background: #0C0F16; border: 1px solid rgba(255,255,255,.1);
+  border-top: 3px solid #A3EA43; border-radius: 10px; box-shadow: 0 18px 44px rgba(0,0,0,.55);
+  opacity: 0; visibility: hidden; transform: translateY(8px);
+  transition: opacity .2s ease, transform .2s ease, visibility .2s; z-index: 10001;
+}
+/* invisible bridge so the panel stays open while the pointer moves onto it */
+.nav-dd-panel::before { content: ""; position: absolute; left: 0; right: 0; top: -16px; height: 16px; }
+.nav-dd.is-open .nav-dd-panel { opacity: 1; visibility: visible; transform: translateY(0); }
+.nav-dd-panel a {
+  display: flex; align-items: center; min-height: 44px; padding: 8px 14px; border-radius: 7px;
+  color: #C9CDD4; font: 500 14px/1.4 Inter, system-ui, sans-serif; text-decoration: none;
+}
+.nav-dd-panel a:hover, .nav-dd-panel a:focus-visible { background: rgba(163,234,67,.1); color: #fff; }
+.nav-dd-panel a[aria-current="page"] { color: #A3EA43; font-weight: 700; }
+
+/* Mobile drawer groups */
+.mobile-group summary {
+  display: flex; justify-content: space-between; align-items: center; min-height: 48px;
+  padding: 0 14px; cursor: pointer; list-style: none; color: #fff; text-transform: uppercase;
+  font: 700 14px "Plus Jakarta Sans", system-ui, sans-serif; letter-spacing: .05em;
+}
+.mobile-group summary::-webkit-details-marker { display: none; }
+.mobile-group summary::after { content: "+"; font-size: 20px; color: #A3EA43; }
+.mobile-group[open] summary::after { content: "\2212"; }
+.mobile-group ul { list-style: none; margin: 0; padding: 0 0 6px 12px; }
+
+/* Seven items need more room: switch to the drawer earlier */
+@media (max-width: 1279px) {
+  .site-header .nav-menu { gap: 16px; }
+  .site-header .nav-menu .nav-link { font-size: 12px; letter-spacing: .02em; }
+}
+@media (max-width: 1179px) {
+  .site-header nav { display: none; }
+  .site-header .mobile-toggle { display: flex; }
+}
+@media (max-width: 480px) {
+  .site-header .header-inner { gap: 8px; padding-left: 14px; padding-right: 14px; }
+  .site-header .brand-logo img { max-width: 108px; height: auto; }
+  .site-header .header-action { gap: 6px; min-width: 0; }
+  .site-header .header-btn { font-size: 10.5px; letter-spacing: .02em; padding: 10px 9px; white-space: nowrap; }
+}
+@media (max-width: 359px) {
+  .site-header .header-btn { display: none; } /* the drawer has the same button */
+}
+
+/* The arrow uses ::after, so replace the underline that active links normally draw there */
+.site-header .nav-menu .nav-dd-toggle.nav-link::after,
+.site-header .nav-menu .nav-dd-toggle.nav-link.active::after {
+  content: ""; position: static; display: block; width: 6px; height: 6px; margin: -3px 0 0;
+  background: none; border: 0; border-right: 2px solid currentColor; border-bottom: 2px solid currentColor;
+  border-radius: 0; box-shadow: none; transform: rotate(45deg);
+}
+.site-header .nav-menu .nav-dd.is-open .nav-dd-toggle.nav-link::after { margin-top: 3px; transform: rotate(225deg); }
