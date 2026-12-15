@@ -23,16 +23,6 @@
       "permanent": true
     },
     {
-      "source": "/geo-generative-engine-optimization-vs-traditional-seo",
-      "destination": "/blog",
-      "permanent": true
-    },
-    {
-      "source": "/geo-generative-engine-optimization-vs-traditional-seo.html",
-      "destination": "/blog",
-      "permanent": true
-    },
-    {
       "source": "/ultimate-guide-to-wordpress-speed-optimization",
       "destination": "/blog",
       "permanent": true

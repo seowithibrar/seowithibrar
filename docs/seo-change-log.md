@@ -9,6 +9,15 @@
 
 ## Change History
 
+### Version 1.3.0 – GEO vs Traditional SEO article (15 December 2026)
+- **Files Added**: `geo-generative-engine-optimization-vs-traditional-seo.html`, 3 WebP images + 1 OG image in `images/`
+- **Files Modified**: `blog.html` (GEO card now links to the new article), `sitemap.xml`, `vercel.json`, `_redirects`
+- **Key Actions**:
+  - Published the article with Article, BreadcrumbList and FAQPage schema.
+  - Removed the old 301 from this URL to `/blog` so the original URL serves the article.
+
+---
+
 ### Version 1.2.0 – Complete Technical SEO, Schema & Deliverables Release
 - **Files Modified**:
   - `index.html`
