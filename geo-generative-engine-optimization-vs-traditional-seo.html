@@ -14,10 +14,674 @@
 <link rel="icon" href="/favicon.ico"><link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet">
 <style>
-:root{--bg:#080808;--panel:#111;--line:#262626;--lime:#A3EA43;--ink:#151515;--muted:#64748b}*{box-sizing:border-box}body{margin:0;font-family:Inter,Arial,sans-serif;color:#475569;background:#f8fafc;line-height:1.75}a{color:#3F7504;text-decoration:none}a:hover{text-decoration:underline}.site-header{height:72px;background:#080808;border-bottom:1px solid #222;display:flex;align-items:center}.nav{max-width:1160px;width:100%;padding:0 24px;margin:auto;display:flex;justify-content:space-between;align-items:center}.brand{font:800 19px 'Plus Jakarta Sans';color:#fff;letter-spacing:.04em}.brand span{color:var(--lime)}.navlinks{display:flex;gap:26px}.navlinks a{color:#ddd;font-size:13px;font-weight:700;text-transform:uppercase}.hero{background:#080808;color:#fff;padding:72px 24px 56px}.wrap{max-width:1160px;margin:auto}.eyebrow{color:var(--lime);font-size:12px;font-weight:800;letter-spacing:.15em;text-transform:uppercase}.hero h1{font:800 clamp(34px,5vw,58px)/1.12 'Plus Jakarta Sans';max-width:900px;margin:16px 0}.hero p{max-width:760px;color:#b7b7b7;font-size:18px}.meta{color:#8d8d8d;font-size:13px;margin-top:24px}.hero img{display:block;width:100%;height:auto;max-height:none;object-fit:contain;border-radius:14px;margin-top:36px;border:1px solid #293126;background:#101810}.layout{max-width:1160px;margin:48px auto;padding:0 24px;display:grid;grid-template-columns:minmax(0,760px) 300px;gap:44px;align-items:start}.article{background:#fff;border:1px solid #e8edf0;border-radius:12px;padding:clamp(24px,4vw,48px);box-shadow:0 8px 30px #0b17200a}.article h2{font:800 28px/1.25 'Plus Jakarta Sans';color:#111;margin:42px 0 14px}.article h3{font:700 20px 'Plus Jakarta Sans';color:#182018;margin:28px 0 10px}.article p,.article li{font-size:16px}.article li{margin:8px 0}.callout{background:#f1f8e9;border-left:4px solid #80bd35;padding:18px 20px;border-radius:6px;margin:24px 0}.toc,.sidebar{background:#fff;border:1px solid #e8edf0;border-radius:12px;padding:24px}.toc{margin:20px 0}.toc h2,.sidebar h3{margin:0 0 12px;color:#111;font:800 18px 'Plus Jakarta Sans'}.toc ol{padding-left:20px;margin:0}.toc li{margin:7px 0;font-size:14px}.sidebar{position:sticky;top:24px}.sidebar p{font-size:14px}.btn{display:inline-block;background:var(--lime);color:#080808!important;font-weight:800;padding:12px 18px;border-radius:5px}.faq{border-top:1px solid #e5e7eb;padding:18px 0}.faq h3{margin:0 0 6px}.footer{background:#080808;color:#999;padding:34px 24px;text-align:center;font-size:13px}.footer a{color:var(--lime)}@media(max-width:850px){.layout{grid-template-columns:1fr}.sidebar{position:static}.navlinks{gap:12px}.hero{padding-top:48px}}@media(max-width:560px){.navlinks a:not(:last-child){display:none}.hero p{font-size:16px}}
-.article-figure{margin:30px 0 34px}.article-figure img{display:block;width:100%;height:auto;aspect-ratio:16/9;object-fit:contain;border-radius:12px;border:1px solid #e2e8df;background:#f1f5f0}.article-figure figcaption{font-size:13px;color:#64748b;margin-top:9px;text-align:center}
-.table-wrap{overflow-x:auto;margin:24px 0}.article table{width:100%;border-collapse:collapse;font-size:15px;min-width:560px}.article th{background:#080808;color:#fff;text-align:left;padding:12px 14px}.article td{padding:12px 14px;border-bottom:1px solid #e5e7eb;vertical-align:top}.article tr:nth-child(even) td{background:#f8fafc}.article td:first-child{font-weight:700;color:#111}.article h3{font:700 20px/1.3 'Plus Jakarta Sans';color:#111;margin:28px 0 10px}.article ul{padding-left:22px}
+    /* ==========================================================================
+       DESIGN SYSTEM (Obsidian Black & Electric Lime #A3EA43)
+       ========================================================================== */
+    :root {
+      --bg-dark-primary: #080808;
+      --bg-dark-secondary: #101010;
+      --bg-dark-card: #141414;
+      --bg-dark-border: #222222;
+
+      --accent-brand: #A3EA43; /* Electric Lime from Logo */
+      --accent-brand-hover: #8FE029;
+      --accent-glow: rgba(163, 234, 67, 0.32);
+      --accent-subtle: rgba(163, 234, 67, 0.12);
+      --accent-green-dark: #3F7504; /* Accessible text for white backgrounds */
+
+      --text-white: #FFFFFF;
+      --text-body: #555555;
+      --text-muted: #999999;
+      --text-dark-headings: #111111;
+
+      --bg-light: #F7F7F5;
+      --bg-light-white: #FFFFFF;
+      --border-light: #EAEAEA;
+
+      --font-heading: 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif;
+      --font-body: 'Inter', system-ui, -apple-system, sans-serif;
+
+      --radius-xs: 4px;
+      --radius-sm: 8px;
+      --radius-md: 14px;
+      --radius-lg: 20px;
+      --radius-full: 9999px;
+
+      --container-max: 1240px;
+      --header-height: 72px;
+
+      --shadow-subtle: 0 4px 20px rgba(0, 0, 0, 0.06);
+      --shadow-hover: 0 12px 32px rgba(0, 0, 0, 0.12);
+      --shadow-dark-card: 0 16px 40px rgba(0, 0, 0, 0.6);
+
+      --transition-base: 0.28s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+
+    *, *::before, *::after {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      scroll-behavior: smooth;
+      -webkit-text-size-adjust: 100%;
+    }
+
+    body {
+      background-color: var(--bg-dark-primary);
+      color: var(--text-body);
+      font-family: var(--font-body);
+      font-size: 15px;
+      line-height: 1.65;
+      overflow-x: hidden;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    img, svg {
+      display: block;
+      max-width: 100%;
+    }
+
+    a {
+      color: inherit;
+      text-decoration: none;
+      transition: var(--transition-base);
+    }
+
+    /* Container */
+    .container {
+      width: 100%;
+      max-width: var(--container-max);
+      margin-left: auto;
+      margin-right: auto;
+      padding-left: 24px;
+      padding-right: 24px;
+    }
+
+    /* Accessibility */
+    .skip-link {
+      position: absolute;
+      top: -60px;
+      left: 24px;
+      background: var(--accent-brand);
+      color: #080808;
+      padding: 10px 18px;
+      font-weight: 700;
+      z-index: 9999;
+      border-radius: var(--radius-xs);
+      transition: top 0.2s ease;
+    }
+    .skip-link:focus {
+      top: 16px;
+    }
+
+    /* Typography */
+    h1, h2, h3, h4, h5, h6 {
+      font-family: var(--font-heading);
+      color: var(--text-white);
+      line-height: 1.18;
+      font-weight: 800;
+      letter-spacing: -0.025em;
+    }
+
+    .eyebrow-dark {
+      display: inline-block;
+      font-family: var(--font-heading);
+      font-size: 11px;
+      font-weight: 800;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: var(--accent-brand);
+      margin-bottom: 12px;
+    }
+
+    .text-lime {
+      color: var(--accent-brand) !important;
+    }
+
+    /* Buttons */
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      font-family: var(--font-heading);
+      font-size: 13px;
+      font-weight: 800;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      padding: 14px 28px;
+      border-radius: var(--radius-xs);
+      cursor: pointer;
+      border: 1px solid transparent;
+      transition: all var(--transition-base);
+      line-height: 1;
+    }
+
+    .btn-lime {
+      background-color: var(--accent-brand);
+      color: #080808;
+      border-color: var(--accent-brand);
+      box-shadow: 0 4px 20px var(--accent-glow);
+    }
+    .btn-lime:hover {
+      background-color: var(--accent-brand-hover);
+      border-color: var(--accent-brand-hover);
+      transform: translateY(-2px);
+      box-shadow: 0 8px 28px rgba(163, 234, 67, 0.45);
+    }
+
+    /* Badges */
+    .pill-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background: var(--accent-subtle);
+      border: 1px solid rgba(163, 234, 67, 0.3);
+      color: var(--accent-brand);
+      padding: 6px 14px;
+      border-radius: var(--radius-full);
+      font-family: var(--font-heading);
+      font-size: 11px;
+      font-weight: 800;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      margin-bottom: 16px;
+    }
+
+    /* ==========================================================================
+       HEADER & NAVIGATION
+       ========================================================================== */
+    .site-header {
+      position: fixed;
+      top: 0;
+      left: 0;
+      right: 0;
+      height: var(--header-height);
+      background-color: rgba(8, 8, 8, 0.88);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      z-index: 1000;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.06);
+      transition: background-color 0.3s ease, border-color 0.3s ease;
+    }
+    .site-header.scrolled {
+      background-color: rgba(8, 8, 8, 0.96);
+      border-bottom-color: rgba(163, 234, 67, 0.2);
+      box-shadow: 0 4px 30px rgba(0, 0, 0, 0.8);
+    }
+    .header-inner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      height: 100%;
+    }
+    .brand-logo img {
+      height: 42px;
+      width: auto;
+      max-width: 190px;
+      object-fit: contain;
+      display: block;
+    }
+    .nav-menu {
+      display: flex;
+      align-items: center;
+      gap: 32px;
+      list-style: none;
+    }
+    .nav-link {
+      font-family: var(--font-heading);
+      font-size: 13px;
+      font-weight: 700;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+      color: #A0A0A0;
+      padding: 6px 0;
+      position: relative;
+    }
+    .nav-link:hover, .nav-link.active {
+      color: var(--text-white);
+    }
+    .nav-link.active::after {
+      content: '';
+      position: absolute;
+      bottom: -2px;
+      left: 0;
+      width: 100%;
+      height: 2px;
+      background-color: var(--accent-brand);
+      border-radius: var(--radius-full);
+    }
+
+    /* Dropdown menu */
+    .nav-item-dropdown {
+      position: relative;
+    }
+    .dropdown-menu {
+      position: absolute;
+      top: calc(100% + 14px);
+      left: 50%;
+      transform: translateX(-50%) translateY(10px);
+      background: var(--bg-dark-secondary);
+      border: 1px solid var(--bg-dark-border);
+      border-radius: var(--radius-sm);
+      min-width: 270px;
+      padding: 12px;
+      box-shadow: 0 16px 40px rgba(0, 0, 0, 0.7);
+      opacity: 0;
+      visibility: hidden;
+      pointer-events: none;
+      transition: all 0.25s ease;
+      z-index: 100;
+    }
+    .nav-item-dropdown:hover .dropdown-menu {
+      opacity: 1;
+      visibility: visible;
+      pointer-events: auto;
+      transform: translateX(-50%) translateY(0);
+    }
+    .dropdown-link {
+      display: flex;
+      flex-direction: column;
+      padding: 10px 14px;
+      border-radius: var(--radius-xs);
+      color: #DDDDDD;
+      text-decoration: none;
+      transition: background 0.2s ease;
+    }
+    .dropdown-link:hover, .dropdown-link.active {
+      background: rgba(255, 255, 255, 0.05);
+      color: var(--accent-brand);
+    }
+    .dropdown-link-title {
+      font-family: var(--font-heading);
+      font-size: 13px;
+      font-weight: 700;
+      margin-bottom: 2px;
+    }
+    .dropdown-link-desc {
+      font-size: 11px;
+      color: #888888;
+    }
+
+    /* Mobile Toggle */
+    .mobile-toggle {
+      display: none;
+      flex-direction: column;
+      justify-content: center;
+      gap: 5px;
+      width: 40px;
+      height: 40px;
+      background: #141414;
+      border: 1px solid #282828;
+      border-radius: var(--radius-xs);
+      cursor: pointer;
+      padding: 9px;
+    }
+    .mobile-toggle span {
+      display: block;
+      width: 100%;
+      height: 2px;
+      background-color: var(--text-white);
+      transition: 0.25s ease;
+    }
+
+    /* Mobile Slide-out Drawer */
+    .mobile-drawer {
+      position: fixed;
+      top: 0;
+      right: -100%;
+      width: 85%;
+      max-width: 380px;
+      height: 100vh;
+      background-color: #0c0c0c;
+      border-left: 1px solid #222222;
+      z-index: 10000;
+      padding: 32px 28px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      transition: right 0.35s cubic-bezier(0.16, 1, 0.3, 1);
+      box-shadow: -10px 0 40px rgba(0, 0, 0, 0.8);
+    }
+    .mobile-drawer.active {
+      right: 0;
+    }
+    .mobile-drawer-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 40px;
+    }
+    .close-drawer-btn {
+      background: #181818;
+      border: 1px solid #333333;
+      color: #FFFFFF;
+      width: 36px;
+      height: 36px;
+      border-radius: var(--radius-xs);
+      font-size: 16px;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .mobile-nav-items {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 20px;
+    }
+    .mobile-nav-link {
+      font-family: var(--font-heading);
+      font-size: 16px;
+      font-weight: 800;
+      text-transform: uppercase;
+      color: #D4D4D4;
+    }
+    .mobile-nav-link:hover, .mobile-nav-link.active {
+      color: var(--accent-brand);
+    }
+
+    /* ==========================================================================
+       FOOTER
+       ========================================================================== */
+    .site-footer {
+      background-color: var(--bg-dark-primary);
+      border-top: 1px solid var(--bg-dark-border);
+      padding: 64px 0 32px;
+      color: #888888;
+      font-size: 13.5px;
+    }
+    .footer-main-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding-bottom: 36px;
+      border-bottom: 1px solid #1C1C1C;
+      flex-wrap: wrap;
+      gap: 24px;
+    }
+    .footer-nav {
+      display: flex;
+      gap: 28px;
+      list-style: none;
+      flex-wrap: wrap;
+    }
+    .footer-nav a {
+      font-family: var(--font-heading);
+      font-size: 13px;
+      font-weight: 700;
+      text-transform: uppercase;
+      color: #999999;
+    }
+    .footer-nav a:hover {
+      color: var(--accent-brand);
+    }
+    .footer-bottom-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding-top: 28px;
+      font-size: 12.5px;
+      color: #666666;
+      flex-wrap: wrap;
+      gap: 16px;
+    }
+
+    /* Floating WhatsApp Button */
+    .whatsapp-float-widget {
+      position: fixed;
+      bottom: 24px;
+      right: 24px;
+      background: #25D366;
+      color: #FFFFFF;
+      padding: 12px 20px;
+      border-radius: var(--radius-full);
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-family: var(--font-heading);
+      font-size: 13px;
+      font-weight: 800;
+      box-shadow: 0 10px 25px rgba(37, 211, 102, 0.35);
+      z-index: 999;
+      transition: transform 0.25s ease;
+    }
+    .whatsapp-float-widget:hover {
+      transform: translateY(-3px);
+    }
+
+    /* ==========================================================================
+       RESPONSIVE BREAKPOINTS
+       ========================================================================== */
+    @media (max-width: 1024px) {
+      .blog-cards-grid {
+        grid-template-columns: repeat(2, 1fr);
+      }
+      .blog-card.featured-main {
+        grid-column: span 2;
+        grid-template-columns: 1fr;
+      }
+      .empty-search-state {
+        grid-column: span 2;
+      }
+    }
+
+    @media (max-width: 768px) {
+      .nav-menu {
+        display: none;
+      }
+      .mobile-toggle {
+        display: flex;
+      }
+      .archive-controls-bar {
+        flex-direction: column;
+        align-items: stretch;
+      }
+      .search-input-wrap {
+        min-width: 100%;
+      }
+      .blog-cards-grid {
+        grid-template-columns: 1fr;
+      }
+      .blog-card.featured-main {
+        grid-column: span 1;
+      }
+      .empty-search-state {
+        grid-column: span 1;
+      }
+      .blog-card.featured-main .blog-card-body {
+        padding: 24px 20px;
+      }
+      .blog-card.featured-main .blog-card-title {
+        font-size: 22px;
+      }
+      .footer-main-row {
+        flex-direction: column;
+        align-items: flex-start;
+      }
+      .footer-nav {
+        flex-direction: column;
+        gap: 12px;
+      }
+      .whatsapp-float-widget span {
+        display: none;
+      }
+      .whatsapp-float-widget {
+        padding: 14px;
+        border-radius: 50%;
+      }
+    }
+  
+    /* ==========================================================================
+       UNIFIED 4-COLUMN MEGA FOOTER
+       ========================================================================== */
+    .site-footer {
+      background-color: var(--bg-dark-primary);
+      border-top: 1px solid var(--bg-dark-border);
+      padding: 80px 0 36px;
+      color: #888888;
+      font-size: 13.5px;
+    }
+    .footer-grid {
+      display: grid;
+      grid-template-columns: 2fr 1.2fr 1.3fr 1.5fr;
+      gap: 48px;
+      padding-bottom: 56px;
+      border-bottom: 1px solid var(--bg-dark-border);
+    }
+    .footer-col-header {
+      font-family: var(--font-heading);
+      font-size: 11px;
+      font-weight: 800;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: #FFFFFF;
+      margin-bottom: 22px;
+    }
+    .footer-links-col {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+    .footer-links-col a {
+      color: rgba(255, 255, 255, 0.6);
+      font-size: 13.5px;
+      transition: color 0.2s ease, transform 0.2s ease;
+      display: inline-block;
+    }
+    .footer-links-col a:hover {
+      color: var(--accent-orange, var(--accent-brand, #A3EA43));
+      transform: translateX(4px);
+    }
+    .footer-social-btn {
+      width: 36px;
+      height: 36px;
+      border-radius: var(--radius-xs);
+      background: #141414;
+      border: 1px solid #282828;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: #FFFFFF;
+      transition: all 0.2s ease;
+    }
+    .footer-social-btn:hover {
+      background: var(--accent-orange, var(--accent-brand, #A3EA43));
+      color: #080808;
+      border-color: var(--accent-orange, var(--accent-brand, #A3EA43));
+      transform: translateY(-2px);
+    }
+    .footer-whitehat-box {
+      background: #101010;
+      border: 1px solid #222222;
+      border-radius: var(--radius-sm);
+      padding: 20px;
+    }
+    .footer-bottom-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding-top: 28px;
+      font-size: 12.5px;
+      color: #666666;
+      flex-wrap: wrap;
+      gap: 16px;
+    }
+    .whatsapp-float-widget {
+      position: fixed;
+      bottom: 24px;
+      right: 24px;
+      background: #25D366;
+      color: #FFFFFF;
+      padding: 12px 20px;
+      border-radius: var(--radius-full);
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-family: var(--font-heading);
+      font-size: 13px;
+      font-weight: 800;
+      box-shadow: 0 10px 25px rgba(37, 211, 102, 0.35);
+      z-index: 999;
+      transition: transform 0.25s ease;
+    }
+    .whatsapp-float-widget:hover {
+      transform: translateY(-3px);
+    }
+    @media (max-width: 1024px) {
+      .footer-grid {
+        grid-template-columns: 1fr 1fr;
+        gap: 36px;
+      }
+    }
+    @media (max-width: 640px) {
+      .footer-grid {
+        grid-template-columns: 1fr;
+        gap: 32px;
+      }
+      .footer-bottom-row {
+        flex-direction: column;
+        align-items: flex-start;
+      }
+      .whatsapp-float-widget span {
+        display: none;
+      }
+      .whatsapp-float-widget {
+        padding: 14px;
+        border-radius: 50%;
+      }
+    }
+
+  
+/* ARTICLE */
+body{background:#f8fafc;color:#475569;line-height:1.75;font-size:16px}
+.hero{background:#080808;color:#fff;padding:72px 24px 56px}
+.wrap{max-width:1160px;margin:auto}
+.eyebrow{color:#A3EA43;font-size:12px;font-weight:800;letter-spacing:.15em;text-transform:uppercase}
+.hero h1{font:800 clamp(34px,5vw,58px)/1.12 'Plus Jakarta Sans';max-width:900px;margin:16px 0;color:#fff}
+.hero p{max-width:760px;color:#b7b7b7;font-size:18px}
+.meta{color:#8d8d8d;font-size:13px;margin-top:24px}
+.hero img{display:block;width:100%;height:auto;object-fit:contain;border-radius:14px;margin-top:36px;border:1px solid #293126;background:#101810}
+.layout{max-width:1160px;margin:48px auto;padding:0 24px;display:grid;grid-template-columns:minmax(0,760px) 300px;gap:44px;align-items:start}
+.article{background:#fff;border:1px solid #e8edf0;border-radius:12px;padding:clamp(24px,4vw,48px);box-shadow:0 8px 30px #0b17200a}
+.article h2{font:800 28px/1.25 'Plus Jakarta Sans';color:#111;margin:42px 0 14px}
+.article h3{font:700 20px/1.3 'Plus Jakarta Sans';color:#111;margin:28px 0 10px}
+.article p{font-size:16px;margin:0 0 16px}
+.article ul,.article ol{padding-left:22px;margin:0 0 16px}
+.article li{font-size:16px;margin:8px 0}
+.article a,.sidebar a:not(.btn){color:#3F7504}
+.article a:hover,.sidebar a:not(.btn):hover{text-decoration:underline}
+.article strong{color:#111}
+.callout{background:#f1f8e9;border-left:4px solid #80bd35;padding:18px 20px;border-radius:6px;margin:24px 0}
+.callout p{margin:0}
+.toc,.sidebar{background:#fff;border:1px solid #e8edf0;border-radius:12px;padding:24px}
+.toc{margin:20px 0}
+.article .toc h2,.sidebar h3{margin:0 0 12px;color:#111;font:800 18px 'Plus Jakarta Sans'}
+.toc ol{padding-left:20px;margin:0}
+.toc li{margin:7px 0;font-size:14px}
+.sidebar{position:sticky;top:96px}
+.sidebar p{font-size:14px;margin:0 0 12px}
+.sidebar hr{border:0;border-top:1px solid #e5e7eb;margin:18px 0}
+.faq{border-top:1px solid #e5e7eb;padding:18px 0}
+.article .faq h3{margin:0 0 6px}
+.article-figure{margin:30px 0 34px}
+.article-figure img{display:block;width:100%;height:auto;aspect-ratio:16/9;object-fit:contain;border-radius:12px;border:1px solid #e2e8df;background:#f1f5f0}
+.article-figure figcaption{font-size:13px;color:#64748b;margin-top:9px;text-align:center}
+.table-wrap{overflow-x:auto;margin:24px 0}
+.article table{width:100%;border-collapse:collapse;font-size:15px;min-width:560px}
+.article th{background:#080808;color:#fff;text-align:left;padding:12px 14px}
+.article td{padding:12px 14px;border-bottom:1px solid #e5e7eb;vertical-align:top}
+.article tr:nth-child(even) td{background:#f8fafc}
+.article td:first-child{font-weight:700;color:#111}
+@media(max-width:850px){.layout{grid-template-columns:1fr}.sidebar{position:static}.hero{padding-top:48px}}
+@media(max-width:560px){.hero p{font-size:16px}}
 </style>
+<link href="/header-mega-menu.css" rel="stylesheet"/>
+<link href="/site-ux.css" rel="stylesheet"/>
+<link rel="stylesheet" href="/site-nav.css">
 <script type="application/ld+json">
 {"@context": "https://schema.org", "@type": "Article", "headline": "GEO vs Traditional SEO: Key Differences, Strategies and What Businesses Need in 2026", "description": "Learn how GEO differs from traditional SEO, how AI search is changing visibility, and the practical steps businesses need in 2026 to get found and cited.", "image": "https://seowithibrar.com/images/og/geo-vs-traditional-seo.jpg", "author": {"@type": "Person", "name": "Ibrar Ahmad", "url": "https://seowithibrar.com/about"}, "publisher": {"@type": "Organization", "name": "SEO With Ibrar", "url": "https://seowithibrar.com"}, "mainEntityOfPage": "https://seowithibrar.com/geo-generative-engine-optimization-vs-traditional-seo", "datePublished": "2026-12-15", "dateModified": "2026-12-15"}
 </script>
@@ -29,9 +693,111 @@
 </script>
 </head>
 <body>
-<header class="site-header"><nav class="nav"><a class="brand" href="/">SEO WITH <span>IBRAR</span></a><div class="navlinks"><a href="/">Home</a><a href="/about">About</a><a href="/blog">Blog</a><a href="/contact">Contact</a></div></nav></header>
+<!-- Skip link for accessibility -->
+<a class="skip-link" href="#blog-main">Skip to Content</a>
+<!-- ==========================================================================
+       HEADER AND NAVIGATION
+       ========================================================================== -->
+<header class="site-header" id="siteHeader">
+<div class="container header-inner">
+<a aria-label="SEO With Ibrar Home" class="brand-logo" href="/">
+<img alt="SEO With Ibrar Logo" decoding="async" height="63" loading="eager" src="/images/logo-full.webp" width="180"/>
+</a>
+<!-- Desktop Nav Menu -->
+<nav aria-label="Main Navigation">
+<ul class="nav-menu">
+<li><a class="nav-link" href="/">HOME</a></li>
+<li><a class="nav-link" href="/about">ABOUT</a></li>
+<li class="nav-dd">
+<button type="button" class="nav-link nav-dd-toggle" aria-expanded="false" aria-controls="navdd0">SEO SERVICES</button>
+<ul class="nav-dd-panel" id="navdd0">
+<li><a href="/seo-services-pakistan">SEO Services Pakistan</a></li>
+<li><a href="/wordpress-design-services">WordPress Design Services</a></li>
+<li><a href="/wordpress-design-services-for-visa-consultancy">WordPress Visa Portals</a></li>
+<li><a href="/wordpress-design-services-for-education">WordPress Education Portals</a></li>
+<li><a href="/top-seo-experts-in-pakistan">Top 15+ SEO Experts Guide</a></li>
+</ul>
+</li>
+<li class="nav-dd">
+<button type="button" class="nav-link nav-dd-toggle" aria-expanded="false" aria-controls="navdd1">INDUSTRIES</button>
+<ul class="nav-dd-panel" id="navdd1">
+<li><a href="/seo-for-education-in-lahore">SEO for Education in Lahore</a></li>
+<li><a href="/seo-for-education-in-islamabad-rawalpindi">Education SEO Islamabad &amp; Rawalpindi</a></li>
+<li><a href="/seo-services-education">Education Institutes SEO</a></li>
+<li><a href="/seo-services-visa-consultancy">Visa Consultancy SEO</a></li>
+<li><a href="/seo-services-visa-consultancy-karachi">Karachi Visa Consultancy SEO</a></li>
+</ul>
+</li>
+<li class="nav-dd">
+<button type="button" class="nav-link nav-dd-toggle" aria-expanded="false" aria-controls="navdd2">LOCATIONS</button>
+<ul class="nav-dd-panel" id="navdd2">
+<li><a href="/seo-services-lahore">SEO Services Lahore</a></li>
+<li><a href="/seo-services-karachi">SEO Services Karachi</a></li>
+<li><a href="/seo-services-islamabad">SEO Services Islamabad</a></li>
+</ul>
+</li>
+<li><a class="nav-link active" href="/blog" aria-current="page">BLOG</a></li>
+<li><a class="nav-link" href="/contact">CONTACT</a></li>
+</ul>
+</nav>
+<div class="header-action">
+<a class="header-btn" href="#open-consult">GET FREE SEO AUDIT</a>
+<button aria-label="Open mobile menu" class="mobile-toggle" id="mobileToggle">
+<span></span>
+<span></span>
+<span></span>
+</button>
+</div>
+</div>
+</header>
+<!-- Mobile Slide-out Drawer -->
+<div aria-label="Mobile Navigation" aria-modal="true" class="mobile-drawer" id="mobileDrawer" role="dialog">
+<div>
+<div class="mobile-drawer-header">
+<img alt="SEO With Ibrar Logo" decoding="async" height="63" loading="lazy" src="/images/logo-full.webp" style="height: 38px;" width="180"/>
+<button aria-label="Close menu" class="close-drawer-btn" id="closeDrawerBtn">✕</button>
+</div>
+<ul class="mobile-nav-items">
+<li><a class="mobile-nav-link" href="/">HOME</a></li>
+<li><a class="mobile-nav-link" href="/about">ABOUT</a></li>
+<li><details class="mobile-group">
+<summary>SEO Services</summary>
+<ul>
+<li><a class="mobile-nav-link" href="/seo-services-pakistan">SEO SERVICES PAKISTAN</a></li>
+<li><a class="mobile-nav-link" href="/wordpress-design-services">WORDPRESS DESIGN SERVICES</a></li>
+<li><a class="mobile-nav-link" href="/wordpress-design-services-for-visa-consultancy">WORDPRESS VISA PORTALS</a></li>
+<li><a class="mobile-nav-link" href="/wordpress-design-services-for-education">WORDPRESS EDUCATION PORTALS</a></li>
+<li><a class="mobile-nav-link" href="/top-seo-experts-in-pakistan">TOP 15+ SEO EXPERTS GUIDE</a></li>
+</ul>
+</details></li>
+<li><details class="mobile-group">
+<summary>Industries</summary>
+<ul>
+<li><a class="mobile-nav-link" href="/seo-for-education-in-lahore">SEO FOR EDUCATION IN LAHORE</a></li>
+<li><a class="mobile-nav-link" href="/seo-for-education-in-islamabad-rawalpindi">EDUCATION SEO ISLAMABAD &amp; RAWALPINDI</a></li>
+<li><a class="mobile-nav-link" href="/seo-services-education">EDUCATION INSTITUTES SEO</a></li>
+<li><a class="mobile-nav-link" href="/seo-services-visa-consultancy">VISA CONSULTANCY SEO</a></li>
+<li><a class="mobile-nav-link" href="/seo-services-visa-consultancy-karachi">KARACHI VISA CONSULTANCY SEO</a></li>
+</ul>
+</details></li>
+<li><details class="mobile-group">
+<summary>Locations</summary>
+<ul>
+<li><a class="mobile-nav-link" href="/seo-services-lahore">SEO SERVICES LAHORE</a></li>
+<li><a class="mobile-nav-link" href="/seo-services-karachi">SEO SERVICES KARACHI</a></li>
+<li><a class="mobile-nav-link" href="/seo-services-islamabad">SEO SERVICES ISLAMABAD</a></li>
+</ul>
+</details></li>
+<li><a class="mobile-nav-link active" href="/blog" aria-current="page">BLOG</a></li>
+<li><a class="mobile-nav-link" href="/contact">CONTACT</a></li>
+</ul>
+</div>
+<div style="padding-top: 24px; border-top: 1px solid var(--bg-dark-border);">
+<a class="btn btn-lime" href="#open-consult" style="width: 100%; text-align: center;">GET FREE SEO AUDIT</a>
+</div>
+</div>
 <section class="hero"><div class="wrap"><div class="eyebrow">Future of Search • AI SEO</div><h1>GEO vs Traditional SEO: Key Differences, Strategies and What Businesses Need in 2026</h1><p>Search is no longer only about rankings. Here is how Generative Engine Optimization differs from traditional SEO, and why businesses need both.</p><div class="meta">By Ibrar Ahmad · 15 December 2026 · 11 min read</div><img src="/images/geo-vs-traditional-seo.webp" alt="GEO vs Traditional SEO: Google search rankings compared with ChatGPT AI answers and citations on a laptop" width="1200" height="675" fetchpriority="high" decoding="async"></div></section>
-<main class="layout"><article class="article">
+<main class="layout" id="blog-main"><article class="article">
 <p>Search is changing rapidly. People no longer rely only on traditional search engines to discover information, compare products, or find services. They are increasingly using AI-powered platforms such as ChatGPT, Google AI Overviews, Gemini, and Perplexity to get direct answers to their questions.</p>
 <p>This shift has introduced a new concept in digital marketing: <strong>Generative Engine Optimization (GEO).</strong></p>
 <p>For years, businesses have invested in traditional Search Engine Optimization (SEO) to improve their Google rankings, attract organic traffic, and generate leads. Now, they also want their websites and brands to appear in AI-generated answers.</p>
@@ -366,7 +1132,105 @@
 <p>Want to improve your website's visibility in Google and AI-powered search engines?</p>
 <p><strong>Get in touch with <a href="/contact">SEO With Ibrar</a> to develop a practical SEO and AI search optimization strategy for your business.</strong> You can also explore my <a href="/seo-services-pakistan">SEO services in Pakistan</a>, read <a href="/about">about Ibrar Ahmad</a>, or browse more <a href="/blog">SEO guides</a>.</p>
 </article>
-<aside class="sidebar"><h3>Get Found in Google and AI Search</h3><p>Get a practical SEO and AI search optimization strategy for your business.</p><p><a class="btn" href="/contact">Book a Consultation</a></p><hr><h3>Related service</h3><p><a href="/seo-services-pakistan">SEO Services in Pakistan</a></p><p><a href="/blog">Explore more SEO guides</a></p></aside></main>
-<footer class="footer">© 2026 <a href="/">SEO With Ibrar</a>. Practical SEO strategies for sustainable growth.</footer>
+<aside class="sidebar"><h3>Get Found in Google and AI Search</h3><p>Get a practical SEO and AI search optimization strategy for your business.</p><p><a class="btn btn-lime" href="#open-consult">Book a Consultation</a></p><hr><h3>Related service</h3><p><a href="/seo-services-pakistan">SEO Services in Pakistan</a></p><p><a href="/blog">Explore more SEO guides</a></p></aside></main>
+<!-- ==========================================================================
+       UNIFIED 4-COLUMN MEGA FOOTER
+       ========================================================================== -->
+<footer class="site-footer">
+<div class="container">
+<div class="footer-grid">
+<!-- Col 1: Brand & Bio -->
+<div>
+<a class="brand-logo" href="/" style="margin-bottom: 20px; display: inline-block;">
+<img alt="SEO With Ibrar" decoding="async" height="350" loading="lazy" src="/images/logo-full.webp" style="height: 42px; width: auto;" width="997"/>
+</a>
+<p style="color: rgba(255, 255, 255, 0.55); font-size: 13.5px; line-height: 1.7; margin-bottom: 24px; max-width: 320px;">
+            Senior Digital Marketing &amp; SEO Expert helping ambitious businesses dominate search engine rankings, attract high-intent organic traffic, and scale revenue profitably.
+          </p>
+<div style="display: flex; gap: 14px; align-items: center;">
+<a aria-label="LinkedIn Profile" class="footer-social-btn" href="https://www.linkedin.com/in/seowithibrar/" rel="noopener noreferrer" target="_blank">
+<svg fill="currentColor" height="16" viewbox="0 0 24 24" width="16"><path d="M19 0h-14c-2.761 0-5 2.239-5 5v14c0 2.761 2.239 5 5 5h14c2.762 0 5-2.239 5-5v-14c0-2.761-2.238-5-5-5zm-11 19h-3v-11h3v11zm-1.5-12.268c-.966 0-1.75-.79-1.75-1.764s.784-1.764 1.75-1.764 1.75.79 1.75 1.764-.783 1.764-1.75 1.764zm13.5 12.268h-3v-5.604c0-3.368-4-3.113-4 0v5.604h-3v-11h3v1.765c1.396-2.586 7-2.777 7 2.476v6.759z"></path></svg>
+</a>
+<a aria-label="YouTube Channel" class="footer-social-btn" href="https://www.youtube.com/@seowithibrar/videos" rel="noopener noreferrer" target="_blank">
+<svg fill="currentColor" height="16" viewbox="0 0 24 24" width="16"><path d="M23.498 6.186a3.016 3.016 0 0 0-2.122-2.136C19.505 3.545 12 3.545 12 3.545s-7.505 0-9.377.505A3.017 3.017 0 0 0 .502 6.186C0 8.07 0 12 0 12s0 3.93.502 5.814a3.016 3.016 0 0 0 2.122 2.136c1.871.505 9.376.505 9.376.505s7.505 0 9.377-.505a3.015 3.015 0 0 0 2.122-2.136C24 15.93 24 12 24 12s0-3.93-.502-5.814zM9.545 15.568V8.432L15.818 12l-6.273 3.568z"></path></svg>
+</a>
+</div>
+</div>
+<!-- Col 2: Quick Links -->
+<div>
+<div class="footer-col-header">QUICK LINKS</div>
+<div class="footer-links-col">
+<a href="/">Home</a>
+<a href="/about">About Ibrar</a>
+<a href="/#portfolio">Portfolio</a>
+<a href="/#results">GSC Case Studies</a>
+<a href="/blog">SEO Blog &amp; Guides</a>
+<a href="/contact">Contact Support</a>
+</div>
+</div>
+<!-- Col 3: Services -->
+<div>
+<div class="footer-col-header">OUR SERVICES</div>
+<div class="footer-links-col">
+<a href="/seo-services-islamabad">SEO Services Islamabad</a>
+<a href="/seo-services-karachi">SEO Services Karachi</a>
+<a href="/seo-services-lahore">SEO Services Lahore</a>
+<a href="/seo-for-education-in-lahore">SEO for Education in Lahore</a>
+<a href="/seo-for-education-in-islamabad-rawalpindi">Education SEO Islamabad &amp; Rawalpindi</a>
+<a href="/seo-services-visa-consultancy-karachi">Visa SEO Karachi</a>
+<a href="/seo-services-visa-consultancy">Visa Consultancy SEO</a>
+<a href="/seo-services-pakistan">SEO Services Pakistan</a>
+<a href="/seo-services-education">Education Institutes SEO</a>
+<a href="/wordpress-design-services">WordPress Solutions</a>
+<a href="/wordpress-design-services-for-visa-consultancy">WordPress Visa Portals</a>
+<a href="/wordpress-design-services-for-education">WordPress Education Portals</a>
+<a href="/contact">Free Consultation</a>
+</div>
+</div>
+<!-- Col 4: Quality & Support -->
+<div>
+<div class="footer-col-header">QUALITY &amp; SUPPORT</div>
+<div class="footer-whitehat-box">
+<div style="color: var(--accent-brand); font-family: var(--font-heading); font-size: 12px; font-weight: 800; display: flex; align-items: center; gap: 6px; margin-bottom: 10px; text-transform: uppercase;">
+<svg fill="none" height="14" stroke="currentColor" stroke-width="3" viewbox="0 0 24 24" width="14"><polyline points="20 6 9 17 4 12"></polyline></svg>
+              WHITEHAT CERTIFIED
+            </div>
+<p style="color: rgba(255, 255, 255, 0.5); font-size: 12px; line-height: 1.6; margin-bottom: 16px;">
+              Every tactic strictly adheres to Google Search Central webmaster guidelines. We never employ spam comments, hidden redirects, or low-quality backlink layers.
+            </p>
+<div style="color: rgba(255, 255, 255, 0.35); font-size: 10px; text-transform: uppercase; letter-spacing: 0.08em; margin-bottom: 4px;">WHATSAPP DIRECT</div>
+<a href="https://wa.me/923174835008" rel="noopener noreferrer" style="color: #25D366; font-family: var(--font-heading); font-weight: 800; font-size: 14px; display: inline-flex; align-items: center; gap: 6px;" target="_blank">
+<span>+92 317 4835008</span>
+<svg fill="none" height="12" stroke="currentColor" stroke-width="2.5" viewbox="0 0 24 24" width="12"><path d="M5 12h14M12 5l7 7-7 7"></path></svg>
+</a>
+</div>
+</div>
+</div>
+<div class="footer-bottom-row">
+<div>
+          © <span id="siteYear">2026</span> SEO With Ibrar. All rights reserved. Registered Lahore SEO Agency.
+        </div>
+<div style="display: flex; gap: 16px; align-items: center;">
+<span>Google Search Console Verified</span>
+<span>·</span>
+<span>Whitehat Certified</span>
+</div>
+</div>
+</div>
+</footer>
+<script>
+document.addEventListener('DOMContentLoaded',()=>{
+  const header=document.getElementById('siteHeader');
+  if(header){const f=()=>header.classList.toggle('scrolled',window.scrollY>20);window.addEventListener('scroll',f);f();}
+  const t=document.getElementById('mobileToggleBtn')||document.getElementById('mobileToggle'),c=document.getElementById('closeDrawerBtn'),d=document.getElementById('mobileDrawer');
+  if(t&&d)t.addEventListener('click',()=>{d.classList.add('active');document.body.style.overflow='hidden';});
+  if(c&&d)c.addEventListener('click',()=>{d.classList.remove('active');document.body.style.overflow='';});
+  document.querySelectorAll('.mobile-nav-link').forEach(l=>l.addEventListener('click',()=>{if(d){d.classList.remove('active');document.body.style.overflow='';}}));
+});
+</script>
+<script defer src="/consult-modal.js"></script>
+<script defer src="/sticky-banner.js"></script>
+<script defer src="/header-mega-menu.js"></script>
 <script defer src="/cookie-consent.js"></script>
+<script defer src="/site-nav.js"></script>
 </body></html>
