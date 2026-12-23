@@ -33,7 +33,7 @@ form :focus-visible {
   z-index: 100000;
   background: #A3EA43;
   color: #080808;
-  font-weight: 800;
+  font-weight: 700;
   padding: 12px 18px;
   border-radius: 8px;
   text-decoration: none;
@@ -183,7 +183,7 @@ a[href*="maps.app.goo.gl"], a[href*="linkedin.com"][style], a[href*="youtube.com
 }
 .footer-col-header {
   font-family: var(--font-heading, 'Plus Jakarta Sans', sans-serif);
-  font-weight: 800;
+  font-weight: 700;
   letter-spacing: 0.12em;
   text-transform: uppercase;
   color: #FFFFFF;

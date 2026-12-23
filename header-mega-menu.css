@@ -107,7 +107,7 @@
 .header-btn {
   font-family: 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif;
   font-size: 12px;
-  font-weight: 800;
+  font-weight: 700;
   letter-spacing: 0.08em;
   text-transform: uppercase;
   padding: 11px 22px;
@@ -212,7 +212,7 @@
 .mega-card-title {
   font-family: 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif;
   font-size: 15px;
-  font-weight: 800;
+  font-weight: 700;
   color: #FFFFFF;
   letter-spacing: -0.01em;
   line-height: 1.25;
@@ -300,7 +300,7 @@
 .mega-link-badge {
   font-family: var(--font-mono, 'JetBrains Mono', monospace);
   font-size: 9.5px;
-  font-weight: 800;
+  font-weight: 700;
   padding: 2px 7px;
   border-radius: 4px;
   background: rgba(163, 234, 67, 0.14);
@@ -350,7 +350,7 @@
 .mega-promo-stat {
   font-family: var(--font-mono, 'JetBrains Mono', monospace);
   font-size: 40px;
-  font-weight: 800;
+  font-weight: 700;
   line-height: 1;
   color: #A3EA43;
   letter-spacing: -0.04em;
@@ -389,7 +389,7 @@
   width: 100%;
   font-family: 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif;
   font-size: 12.5px;
-  font-weight: 800;
+  font-weight: 700;
   letter-spacing: 0.04em;
   padding: 12px 18px;
   border-radius: 8px;

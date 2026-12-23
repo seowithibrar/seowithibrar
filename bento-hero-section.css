@@ -76,14 +76,13 @@
   height: 7px;
   background: var(--accent-brand, #A3EA43);
   border-radius: 50%;
-  animation: pulse-radar 2s cubic-bezier(0.4, 0, 0.6, 1) infinite;
 }
 
 /* H1 Title: Made smaller per user request ("H1 font size kuch small kar doo") */
 .hero-title {
   font-family: var(--font-heading, 'Plus Jakarta Sans', sans-serif);
   font-size: clamp(28px, 3.2vw, 38px);
-  font-weight: 800;
+  font-weight: 700;
   line-height: 1.18;
   color: #FFFFFF;
   letter-spacing: -0.025em;
@@ -93,7 +92,7 @@
 .hero-title-italic {
   font-style: italic;
   color: var(--accent-brand, #A3EA43);
-  font-weight: 800;
+  font-weight: 700;
 }
 
 .hero-lead-text {
@@ -238,7 +237,7 @@
   color: var(--accent-brand, #A3EA43);
   font-family: var(--font-heading, 'Plus Jakarta Sans', sans-serif);
   font-size: 11px;
-  font-weight: 800;
+  font-weight: 700;
   display: flex;
   align-items: center;
   justify-content: center;
@@ -317,7 +316,7 @@
 .bento-stat-num {
   font-family: var(--font-mono, 'JetBrains Mono', monospace);
   font-size: 38px;
-  font-weight: 800;
+  font-weight: 700;
   line-height: 1;
   color: #FFFFFF;
   letter-spacing: -0.04em;
@@ -443,7 +442,7 @@
 .bento-balance-value {
   font-family: var(--font-mono, 'JetBrains Mono', monospace);
   font-size: 30px;
-  font-weight: 800;
+  font-weight: 700;
   color: #FFFFFF;
   letter-spacing: -0.03em;
   line-height: 1.1;
@@ -516,7 +515,7 @@
 .bento-trend-value {
   font-family: var(--font-mono, 'JetBrains Mono', monospace);
   font-size: 26px;
-  font-weight: 800;
+  font-weight: 700;
   color: #FFFFFF;
   letter-spacing: -0.03em;
   line-height: 1.1;
@@ -558,7 +557,7 @@
 .bento-accent-num {
   font-family: var(--font-mono, 'JetBrains Mono', monospace);
   font-size: 34px;
-  font-weight: 800;
+  font-weight: 700;
   line-height: 1;
   color: #080808;
   letter-spacing: -0.04em;
