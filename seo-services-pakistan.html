@@ -41,19 +41,19 @@
        DESIGN SYSTEM TOKENS (Per rules-and-terms.md)
        ========================================================================== */
     :root {
-      --bg-dark-primary: #080808;
-      --bg-dark-secondary: #0E1015;
-      --bg-dark-card: #14171F;
-      --bg-dark-border: #1E222D;
+      --bg-dark-primary: #FFFFFF;
+      --bg-dark-secondary: #F6F8FB;
+      --bg-dark-card: #FFFFFF;
+      --bg-dark-border: #E2E8F0;
 
       --accent-brand: #A3EA43; /* Electric Lime from Logo */
       --accent-brand-hover: #8EE028;
-      --accent-brand-glow: rgba(163, 234, 67, 0.32);
+      --accent-brand-glow: rgba(63,117,4,0.16);
       --accent-brand-subtle: rgba(163, 234, 67, 0.12);
       --accent-green-dark: #3F7504;
 
-      --text-white: #FFFFFF;
-      --text-body: #94A3B8;
+      --text-white: #0F172A;
+      --text-body: #475569;
       --text-muted: #64748B;
       --text-dark-headings: #0F172A;
 
@@ -78,8 +78,7 @@
     * {
       box-sizing: border-box;
       margin: 0;
-      padding: 0;
-    }
+      padding: 0;}
 
     body {
       background-color: var(--bg-dark-primary);
@@ -88,25 +87,21 @@
       font-size: 16px;
       line-height: 1.65;
       overflow-x: hidden;
-      -webkit-font-smoothing: antialiased;
-    }
+      -webkit-font-smoothing: antialiased;}
 
     a {
       color: inherit;
       text-decoration: none;
-      transition: all 0.2s ease;
-    }
+      transition: all 0.2s ease;}
 
     .container {
       width: 100%;
       max-width: var(--container-max);
       margin: 0 auto;
-      padding: 0 24px;
-    }
+      padding: 0 24px;}
 
     .text-lime {
-      color: var(--accent-brand) !important;
-    }
+      color: #3F7504 !important;}
 
     .btn {
       display: inline-flex;
@@ -124,33 +119,28 @@
       cursor: pointer;
       transition: all 0.22s cubic-bezier(0.16, 1, 0.3, 1);
       text-decoration: none;
-      white-space: nowrap;
-    }
+      white-space: nowrap;}
 
     .btn-lime {
       background: var(--accent-brand);
       color: #080808 !important;
-      box-shadow: 0 4px 18px rgba(163, 234, 67, 0.38);
-    }
+      box-shadow: 0 4px 18px rgba(63,117,4,0.152);}
 
     .btn-lime:hover {
       background: #B6F858;
       transform: translateY(-2px);
-      box-shadow: 0 8px 26px rgba(163, 234, 67, 0.55);
-    }
+      box-shadow: 0 8px 26px rgba(63,117,4,0.18);}
 
     .btn-outline {
       background: transparent;
-      color: #FFFFFF !important;
-      border-color: rgba(255, 255, 255, 0.2);
-    }
+      color: #0F172A !important;
+      border-color: rgba(15,23,42,0.1);}
 
     .btn-outline:hover {
       border-color: var(--accent-brand);
-      color: var(--accent-brand) !important;
+      color: #3F7504 !important;
       background: rgba(163, 234, 67, 0.06);
-      transform: translateY(-2px);
-    }
+      transform: translateY(-2px);}
 
     .eyebrow-pill-dark {
       display: inline-flex;
@@ -161,42 +151,37 @@
       font-weight: 700;
       letter-spacing: 0.12em;
       text-transform: uppercase;
-      color: var(--accent-brand);
+      color: #3F7504;
       background: rgba(163, 234, 67, 0.1);
       border: 1px solid rgba(163, 234, 67, 0.25);
       padding: 6px 14px;
       border-radius: var(--radius-full);
-      margin-bottom: 18px;
-    }
+      margin-bottom: 18px;}
 
     .section-title-dark {
       font-family: var(--font-heading);
       font-size: 38px;
       font-weight: 700;
       line-height: 1.15;
-      color: #FFFFFF;
+      color: #0F172A;
       letter-spacing: -0.02em;
-      margin-bottom: 16px;
-    }
+      margin-bottom: 16px;}
 
     @media (max-width: 768px) {
       .section-title-dark {
-        font-size: 28px;
-      }
+        font-size: 28px;}
     }
 
     /* Two-column split sections (About, WordPress) stack on tablets/phones */
     @media (max-width: 900px) {
       .pak-split-grid {
         grid-template-columns: 1fr !important;
-        gap: 40px !important;
-      }
+        gap: 40px !important;}
       #about .pak-split-grid img {
         height: auto !important;
         max-height: 440px;
         object-fit: cover;
-        object-position: top center;
-      }
+        object-position: top center;}
     }
 
     /* Mobile Drawer */
@@ -233,10 +218,9 @@
     .close-drawer-btn {
       background: none;
       border: none;
-      color: #FFFFFF;
+      color: #0F172A;
       font-size: 24px;
-      cursor: pointer;
-    }
+      cursor: pointer;}
 
     .mobile-nav-items {
       list-style: none;
@@ -262,33 +246,29 @@
     .pak-section-dark {
       padding: 90px 0;
       background: var(--bg-dark-secondary);
-      border-bottom: 1px solid var(--bg-dark-border);
-    }
+      border-bottom: 1px solid var(--bg-dark-border);}
 
     .pak-section-base {
       padding: 90px 0;
       background: var(--bg-dark-primary);
-      border-bottom: 1px solid var(--bg-dark-border);
-    }
+      border-bottom: 1px solid var(--bg-dark-border);}
 
     .section-header-center {
       text-align: center;
       max-width: 780px;
-      margin: 0 auto 56px auto;
-    }
+      margin: 0 auto 56px auto;}
 
     /* Area tags */
     .pak-area-tags {
       display: flex;
       flex-wrap: wrap;
       gap: 0.6rem;
-      margin: 1.5rem 0 2rem;
-    }
+      margin: 1.5rem 0 2rem;}
 
     .pak-tag {
-      background: rgba(255, 255, 255, 0.05);
-      border: 1px solid rgba(255, 255, 255, 0.12);
-      color: #FFFFFF;
+      background: rgba(15,23,42,0.038);
+      border: 1px solid rgba(15,23,42,0.1);
+      color: #0F172A;
       font-size: 0.82rem;
       font-weight: 600;
       padding: 0.45rem 1rem;
@@ -296,33 +276,28 @@
       display: inline-flex;
       align-items: center;
       gap: 0.4rem;
-      transition: all 0.2s ease;
-    }
+      transition: all 0.2s ease;}
 
     .pak-tag:hover {
       background: rgba(163, 234, 67, 0.15);
       border-color: var(--accent-brand);
-      color: var(--accent-brand);
-      transform: translateY(-2px);
-    }
+      color: #3F7504;
+      transform: translateY(-2px);}
 
     /* Feature Cards */
     .service-grid-3 {
       display: grid;
       grid-template-columns: repeat(3, 1fr);
-      gap: 24px;
-    }
+      gap: 24px;}
 
     @media (max-width: 991px) {
       .service-grid-3 {
-        grid-template-columns: repeat(2, 1fr);
-      }
+        grid-template-columns: repeat(2, 1fr);}
     }
 
     @media (max-width: 640px) {
       .service-grid-3 {
-        grid-template-columns: 1fr;
-      }
+        grid-template-columns: 1fr;}
     }
 
     .card-dark-feature {
@@ -333,59 +308,51 @@
       display: flex;
       flex-direction: column;
       justify-content: space-between;
-      transition: all 0.25s cubic-bezier(0.16, 1, 0.3, 1);
-    }
+      transition: all 0.25s cubic-bezier(0.16, 1, 0.3, 1);}
 
     .card-dark-feature:hover {
       border-color: var(--accent-brand);
       transform: translateY(-5px);
-      box-shadow: 0 16px 36px rgba(0, 0, 0, 0.6), 0 0 20px rgba(163, 234, 67, 0.12);
-    }
+      box-shadow: 0 16px 36px rgba(15,23,42,0.132), 0 0 20px rgba(63,117,4,0.048);}
 
     .feature-icon-badge {
       width: 48px;
       height: 48px;
       border-radius: 12px;
       background: rgba(163, 234, 67, 0.12);
-      color: var(--accent-brand);
+      color: #3F7504;
       display: flex;
       align-items: center;
       justify-content: center;
       font-size: 20px;
-      margin-bottom: 20px;
-    }
+      margin-bottom: 20px;}
 
     .feature-card-title {
       font-family: var(--font-heading);
       font-size: 20px;
       font-weight: 700;
-      color: #FFFFFF;
-      margin-bottom: 12px;
-    }
+      color: #0F172A;
+      margin-bottom: 12px;}
 
     .feature-card-desc {
       font-size: 14.5px;
       color: var(--text-body);
-      line-height: 1.6;
-    }
+      line-height: 1.6;}
 
     /* Process Grid */
     .process-grid-6 {
       display: grid;
       grid-template-columns: repeat(3, 1fr);
-      gap: 24px;
-    }
+      gap: 24px;}
 
     @media (max-width: 991px) {
       .process-grid-6 {
-        grid-template-columns: repeat(2, 1fr);
-      }
+        grid-template-columns: repeat(2, 1fr);}
     }
 
     @media (max-width: 640px) {
       .process-grid-6 {
-        grid-template-columns: 1fr;
-      }
+        grid-template-columns: 1fr;}
     }
 
     .process-step-card {
@@ -394,37 +361,32 @@
       border-radius: var(--radius-lg);
       padding: 32px 26px;
       position: relative;
-      transition: all 0.25s ease;
-    }
+      transition: all 0.25s ease;}
 
     .process-step-card:hover {
       border-color: var(--accent-brand);
-      transform: translateY(-4px);
-    }
+      transform: translateY(-4px);}
 
     .process-step-num {
       font-family: var(--font-heading);
       font-size: 48px;
       font-weight: 700;
-      color: var(--accent-brand);
+      color: #3F7504;
       opacity: 0.25;
       position: absolute;
       top: 20px;
       right: 24px;
-      line-height: 1;
-    }
+      line-height: 1;}
 
     /* Proof Cards */
     .proof-grid {
       display: grid;
       grid-template-columns: repeat(3, 1fr);
-      gap: 24px;
-    }
+      gap: 24px;}
 
     @media (max-width: 991px) {
       .proof-grid {
-        grid-template-columns: 1fr;
-      }
+        grid-template-columns: 1fr;}
     }
 
     .proof-card {
@@ -434,23 +396,20 @@
       overflow: hidden;
       display: flex;
       flex-direction: column;
-      transition: all 0.3s ease;
-    }
+      transition: all 0.3s ease;}
 
     .proof-card:hover {
       border-color: var(--accent-brand);
       transform: translateY(-6px);
-      box-shadow: 0 20px 40px rgba(0, 0, 0, 0.6);
-    }
+      box-shadow: 0 20px 40px rgba(15,23,42,0.132);}
 
     .proof-img-box {
-      background: #080C13;
+      background: #FFFFFF;
       padding: 16px;
       display: flex;
       align-items: center;
       justify-content: center;
-      border-bottom: 1px solid var(--bg-dark-border);
-    }
+      border-bottom: 1px solid var(--bg-dark-border);}
 
     .proof-img-box img {
       width: 100%;
@@ -458,20 +417,17 @@
       max-height: 200px;
       object-fit: contain;
       border-radius: 8px;
-      transition: transform 0.4s ease;
-    }
+      transition: transform 0.4s ease;}
 
     .proof-card:hover .proof-img-box img {
-      transform: scale(1.03);
-    }
+      transform: scale(1.03);}
 
     .proof-content {
       padding: 24px;
       flex-grow: 1;
       display: flex;
       flex-direction: column;
-      justify-content: space-between;
-    }
+      justify-content: space-between;}
 
     /* FAQ Accordion */
     .faq-list {
@@ -479,59 +435,51 @@
       flex-direction: column;
       gap: 16px;
       max-width: 860px;
-      margin: 0 auto;
-    }
+      margin: 0 auto;}
 
     .faq-item {
       background: var(--bg-dark-card);
       border: 1px solid var(--bg-dark-border);
       border-radius: var(--radius-md);
       overflow: hidden;
-      transition: all 0.2s ease;
-    }
+      transition: all 0.2s ease;}
 
     .faq-item[open] {
       border-color: var(--accent-brand);
-      box-shadow: 0 8px 24px rgba(163, 234, 67, 0.1);
-    }
+      box-shadow: 0 8px 24px rgba(63,117,4,0.04);}
 
     .faq-question {
       padding: 22px 26px;
       font-family: var(--font-heading);
       font-size: 17px;
       font-weight: 700;
-      color: #FFFFFF;
+      color: #0F172A;
       cursor: pointer;
       list-style: none;
       display: flex;
       justify-content: space-between;
       align-items: center;
-      user-select: none;
-    }
+      user-select: none;}
 
     .faq-question::-webkit-details-marker {
-      display: none;
-    }
+      display: none;}
 
     .faq-icon {
       font-size: 20px;
-      color: var(--accent-brand);
+      color: #3F7504;
       font-weight: 400;
-      transition: transform 0.25s ease;
-    }
+      transition: transform 0.25s ease;}
 
     .faq-item[open] .faq-icon {
-      transform: rotate(45deg);
-    }
+      transform: rotate(45deg);}
 
     .faq-answer {
       padding: 0 26px 22px 26px;
       font-size: 15px;
       color: var(--text-body);
       line-height: 1.7;
-      border-top: 1px solid rgba(255, 255, 255, 0.05);
-      padding-top: 18px;
-    }
+      border-top: 1px solid rgba(15,23,42,0.1);
+      padding-top: 18px;}
 
     /* Floating WhatsApp Button */
     .whatsapp-float-widget {
@@ -599,7 +547,10 @@
       font-size: 24px;
       cursor: pointer;
     }
-  </style>
+  
+    /* chrome keeps the dark palette */
+    .site-header, .site-footer, .mobile-drawer, .proof-lightbox-modal { --bg-dark-primary: #080808; --bg-dark-secondary: #0E1015; --bg-dark-card: #14171F; --bg-dark-border: #1E222D; --accent-brand-glow: rgba(163, 234, 67, 0.32); --text-white: #FFFFFF; --text-body: #94A3B8; }
+</style>
 <meta content="SEO With Ibrar" property="og:site_name"/><script type="application/ld+json">{
   "@context": "https://schema.org",
   "@graph": [
@@ -812,7 +763,7 @@
               Tired of your website not showing up on Google? You need more than just a website. You need SEO services in Pakistan that actually work, not guesswork.
             </p>
 <p class="hero-subtext">
-              I'm <strong style="color: #FFFFFF;">Ibrar Ahmad</strong>, a Lahore-based SEO consultant. I help businesses get found online, bring in real visitors, and turn organic search traffic into physical calls, WhatsApp inquiries, form submissions, and verified orders nationwide.
+              I'm <strong style="color: #0F172A;">Ibrar Ahmad</strong>, a Lahore-based SEO consultant. I help businesses get found online, bring in real visitors, and turn organic search traffic into physical calls, WhatsApp inquiries, form submissions, and verified orders nationwide.
             </p>
 <div class="hero-audit-hook">
               Not sure where your website stands today? I'll review it and show you what is holding it back.
@@ -885,7 +836,7 @@
 <div class="bento-balance-value">+340%</div>
 <div class="bento-balance-meta">
 <span>Direct Inquiries</span>
-<span style="color: var(--accent-brand); font-weight: 700;">GSC VERIFIED</span>
+<span style="color: #3F7504; font-weight: 700;">GSC VERIFIED</span>
 </div>
 </div>
 <!-- Card 4: Metric Trend Card -->
@@ -919,23 +870,23 @@
 <div class="container">
 <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 20px;">
 <div style="background: var(--bg-dark-card); border: 1px solid var(--bg-dark-border); border-radius: var(--radius-md); padding: 24px; text-align: center;">
-<div style="font-family: var(--font-heading); font-size: 36px; font-weight: 700; color: var(--accent-brand); line-height: 1; margin-bottom: 8px;">+340%</div>
-<div style="font-weight: 700; color: #FFFFFF; font-size: 15px; margin-bottom: 4px;">Avg Traffic Growth</div>
+<div style="font-family: var(--font-heading); font-size: 36px; font-weight: 700; color: #3F7504; line-height: 1; margin-bottom: 8px;">+340%</div>
+<div style="font-weight: 700; color: #0F172A; font-size: 15px; margin-bottom: 4px;">Avg Traffic Growth</div>
 <div style="font-size: 13px; color: var(--text-muted);">Search Console Verified</div>
 </div>
 <div style="background: var(--bg-dark-card); border: 1px solid var(--bg-dark-border); border-radius: var(--radius-md); padding: 24px; text-align: center;">
-<div style="font-family: var(--font-heading); font-size: 36px; font-weight: 700; color: var(--accent-brand); line-height: 1; margin-bottom: 8px;">120+</div>
-<div style="font-weight: 700; color: #FFFFFF; font-size: 15px; margin-bottom: 4px;">Projects Delivered</div>
+<div style="font-family: var(--font-heading); font-size: 36px; font-weight: 700; color: #3F7504; line-height: 1; margin-bottom: 8px;">120+</div>
+<div style="font-weight: 700; color: #0F172A; font-size: 15px; margin-bottom: 4px;">Projects Delivered</div>
 <div style="font-size: 13px; color: var(--text-muted);">SEO &amp; Web Architecture</div>
 </div>
 <div style="background: var(--bg-dark-card); border: 1px solid var(--bg-dark-border); border-radius: var(--radius-md); padding: 24px; text-align: center;">
-<div style="font-family: var(--font-heading); font-size: 36px; font-weight: 700; color: var(--accent-brand); line-height: 1; margin-bottom: 8px;">98%</div>
-<div style="font-weight: 700; color: #FFFFFF; font-size: 15px; margin-bottom: 4px;">Core Web Vitals</div>
+<div style="font-family: var(--font-heading); font-size: 36px; font-weight: 700; color: #3F7504; line-height: 1; margin-bottom: 8px;">98%</div>
+<div style="font-weight: 700; color: #0F172A; font-size: 15px; margin-bottom: 4px;">Core Web Vitals</div>
 <div style="font-size: 13px; color: var(--text-muted);">WordPress Speed Score</div>
 </div>
 <div style="background: var(--bg-dark-card); border: 1px solid var(--bg-dark-border); border-radius: var(--radius-md); padding: 24px; text-align: center;">
-<div style="font-family: var(--font-heading); font-size: 36px; font-weight: 700; color: var(--accent-brand); line-height: 1; margin-bottom: 8px;">100%</div>
-<div style="font-weight: 700; color: #FFFFFF; font-size: 15px; margin-bottom: 4px;">White-Hat Certified</div>
+<div style="font-family: var(--font-heading); font-size: 36px; font-weight: 700; color: #3F7504; line-height: 1; margin-bottom: 8px;">100%</div>
+<div style="font-weight: 700; color: #0F172A; font-size: 15px; margin-bottom: 4px;">White-Hat Certified</div>
 <div style="font-size: 13px; color: var(--text-muted);">Google Search Essentials</div>
 </div>
 </div>
@@ -950,9 +901,9 @@
 <!-- Left Column: Portrait & Metrics -->
 <div>
 <div style="position: relative; border-radius: 24px; padding: 20px; background: linear-gradient(135deg, rgba(163, 234, 67, 0.15), rgba(163, 234, 67, 0.02)); border: 1px solid rgba(163, 234, 67, 0.25); margin-bottom: 24px;">
-<img alt="Ibrar Ahmad SEO Expert Pakistan" decoding="async" height="1024" loading="lazy" src="images/ibrar.webp" style="width: 100%; border-radius: 16px; display: block; box-shadow: 0 15px 35px rgba(0,0,0,0.5);" width="1024"/>
-<div style="position: absolute; bottom: -12px; left: 50%; transform: translateX(-50%); background: #0E1015; color: #FFFFFF; padding: 8px 24px; border-radius: 30px; font-size: 12px; font-weight: 700; white-space: nowrap; display: flex; align-items: center; gap: 8px; border: 2px solid var(--accent-brand); box-shadow: 0 8px 24px rgba(0,0,0,0.6);">
-<span style="color: var(--accent-brand);">●</span> IBRAR AHMAD • LEAD SEO CONSULTANT
+<img alt="Ibrar Ahmad SEO Expert Pakistan" decoding="async" height="1024" loading="lazy" src="images/ibrar.webp" style="width: 100%; border-radius: 16px; display: block; box-shadow: 0 15px 35px rgba(15,23,42,0.11);" width="1024"/>
+<div style="position: absolute; bottom: -12px; left: 50%; transform: translateX(-50%); background: #F6F8FB; color: #0F172A; padding: 8px 24px; border-radius: 30px; font-size: 12px; font-weight: 700; white-space: nowrap; display: flex; align-items: center; gap: 8px; border: 2px solid var(--accent-brand); box-shadow: 0 8px 24px rgba(15,23,42,0.132);">
+<span style="color: #3F7504;">●</span> IBRAR AHMAD • LEAD SEO CONSULTANT
               </div>
 </div>
 <!-- Social Links -->
@@ -974,27 +925,27 @@
 <div style="background: var(--bg-dark-card); border: 1px solid var(--bg-dark-border); border-radius: var(--radius-lg); padding: 28px;">
 <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 20px; border-bottom: 1px solid var(--bg-dark-border); padding-bottom: 14px;">
 <span style="font-size: 11px; font-weight: 700; color: var(--text-muted); letter-spacing: 1px; text-transform: uppercase;">Verified Performance</span>
-<span style="font-size: 13px; font-weight: 700; color: var(--accent-brand);">Pakistan-Wide</span>
+<span style="font-size: 13px; font-weight: 700; color: #3F7504;">Pakistan-Wide</span>
 </div>
 <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 20px;">
 <div>
-<div style="font-family: var(--font-heading); font-size: 26px; font-weight: 700; color: #FFFFFF;">7+ Years</div>
-<div style="font-size: 13px; font-weight: 700; color: #E2E8F0;">SEO Expertise</div>
+<div style="font-family: var(--font-heading); font-size: 26px; font-weight: 700; color: #0F172A;">7+ Years</div>
+<div style="font-size: 13px; font-weight: 700; color: #0F172A;">SEO Expertise</div>
 <div style="font-size: 12px; color: var(--text-muted);">Client Deliveries</div>
 </div>
 <div>
-<div style="font-family: var(--font-heading); font-size: 26px; font-weight: 700; color: #FFFFFF;">120+</div>
-<div style="font-size: 13px; font-weight: 700; color: #E2E8F0;">Projects Completed</div>
+<div style="font-family: var(--font-heading); font-size: 26px; font-weight: 700; color: #0F172A;">120+</div>
+<div style="font-size: 13px; font-weight: 700; color: #0F172A;">Projects Completed</div>
 <div style="font-size: 12px; color: var(--text-muted);">Brands Ranked</div>
 </div>
 <div>
-<div style="font-family: var(--font-heading); font-size: 26px; font-weight: 700; color: #FFFFFF;">98%</div>
-<div style="font-size: 13px; font-weight: 700; color: #E2E8F0;">Core Web Vitals</div>
+<div style="font-family: var(--font-heading); font-size: 26px; font-weight: 700; color: #0F172A;">98%</div>
+<div style="font-size: 13px; font-weight: 700; color: #0F172A;">Core Web Vitals</div>
 <div style="font-size: 12px; color: var(--text-muted);">WordPress Speed</div>
 </div>
 <div>
-<div style="font-family: var(--font-heading); font-size: 26px; font-weight: 700; color: var(--accent-brand);">+340%</div>
-<div style="font-size: 13px; font-weight: 700; color: #E2E8F0;">Avg Traffic Growth</div>
+<div style="font-family: var(--font-heading); font-size: 26px; font-weight: 700; color: #3F7504;">+340%</div>
+<div style="font-size: 13px; font-weight: 700; color: #0F172A;">Avg Traffic Growth</div>
 <div style="font-size: 12px; color: var(--text-muted);">Organic Inquiries</div>
 </div>
 </div>
@@ -1015,15 +966,15 @@
               I work directly with you—no account managers, no junior interns, and no agency markup. I take time to understand your commercial services, learn how your customers search in Urdu and English, and build a bespoke roadmap for long-term organic dominance.
             </p>
 <!-- Modern AI Approach Card -->
-<div style="background: linear-gradient(135deg, #0B101B 0%, #161D2D 100%); border: 1px solid rgba(163, 234, 67, 0.25); border-radius: var(--radius-lg); padding: 28px; box-shadow: 0 15px 35px rgba(0,0,0,0.4);">
+<div style="background: linear-gradient(135deg, #FFFFFF 0%, #FFFFFF 100%); border: 1px solid rgba(163, 234, 67, 0.25); border-radius: var(--radius-lg); padding: 28px; box-shadow: 0 15px 35px rgba(15,23,42,0.088);">
 <div style="display: flex; align-items: center; justify-content: space-between; margin-bottom: 12px;">
-<span style="font-size: 11.5px; font-weight: 700; color: var(--accent-brand); text-transform: uppercase; letter-spacing: 1px;">MODERN SEO APPROACH</span>
-<span style="background: rgba(163, 234, 67, 0.15); color: var(--accent-brand); font-size: 11px; font-weight: 700; padding: 4px 10px; border-radius: 12px;">2026 AI-READY</span>
+<span style="font-size: 11.5px; font-weight: 700; color: #3F7504; text-transform: uppercase; letter-spacing: 1px;">MODERN SEO APPROACH</span>
+<span style="background: rgba(163, 234, 67, 0.15); color: #3F7504; font-size: 11px; font-weight: 700; padding: 4px 10px; border-radius: 12px;">2026 AI-READY</span>
 </div>
-<h3 style="font-family: var(--font-heading); font-size: 19px; font-weight: 700; color: #FFFFFF; margin-bottom: 8px;">
+<h3 style="font-family: var(--font-heading); font-size: 19px; font-weight: 700; color: #0F172A; margin-bottom: 8px;">
                 Beyond Keywords: Entity &amp; Generative Engine Optimization (GEO)
               </h3>
-<p style="color: #94A3B8; font-size: 14.5px; line-height: 1.6; margin-bottom: 20px;">
+<p style="color: #475569; font-size: 14.5px; line-height: 1.6; margin-bottom: 20px;">
                 We combine technical crawlability with Generative Engine Optimization (GEO) and Answer Engine Optimization (AEO) so your brand appears in Google AI Overviews, ChatGPT recommendations, and Perplexity answers.
               </p>
 <a class="btn btn-lime" href="#open-consult" style="padding: 11px 22px; font-size: 12.5px;">
@@ -1109,54 +1060,54 @@
 <h3 class="feature-card-title">1. Keyword Research &amp; Intent</h3>
 <p class="feature-card-desc" style="margin-bottom: 16px;">Keyword research sets the foundation for your SEO success. I find the exact commercial terms your clients use.</p>
 <ul style="list-style: none; font-size: 13.5px; color: var(--text-body); line-height: 1.8;">
-<li><strong style="color: var(--accent-brand);">✓</strong> Search intent mapping (Informational vs Commercial)</li>
-<li><strong style="color: var(--accent-brand);">✓</strong> Competitor keyword gap analysis</li>
-<li><strong style="color: var(--accent-brand);">✓</strong> Long-tail local city modifiers</li>
+<li><strong style="color: #3F7504;">✓</strong> Search intent mapping (Informational vs Commercial)</li>
+<li><strong style="color: #3F7504;">✓</strong> Competitor keyword gap analysis</li>
+<li><strong style="color: #3F7504;">✓</strong> Long-tail local city modifiers</li>
 </ul>
 </div>
 <div class="card-dark-feature">
 <h3 class="feature-card-title">2. On-Page SEO Optimization</h3>
 <p class="feature-card-desc" style="margin-bottom: 16px;">Ensures every landing page communicates cleanly to Google bots and engages human readers.</p>
 <ul style="list-style: none; font-size: 13.5px; color: var(--text-body); line-height: 1.8;">
-<li><strong style="color: var(--accent-brand);">✓</strong> Meta titles &amp; compelling descriptions</li>
-<li><strong style="color: var(--accent-brand);">✓</strong> H1-H6 semantic heading architecture</li>
-<li><strong style="color: var(--accent-brand);">✓</strong> Contextual internal linking siloing</li>
+<li><strong style="color: #3F7504;">✓</strong> Meta titles &amp; compelling descriptions</li>
+<li><strong style="color: #3F7504;">✓</strong> H1-H6 semantic heading architecture</li>
+<li><strong style="color: #3F7504;">✓</strong> Contextual internal linking siloing</li>
 </ul>
 </div>
 <div class="card-dark-feature">
 <h3 class="feature-card-title">3. Off-Page &amp; Authority Links</h3>
 <p class="feature-card-desc" style="margin-bottom: 16px;">Builds digital trust and domain authority with white-hat, genuine digital PR and link acquisitions.</p>
 <ul style="list-style: none; font-size: 13.5px; color: var(--text-body); line-height: 1.8;">
-<li><strong style="color: var(--accent-brand);">✓</strong> High-authority editorial backlinks</li>
-<li><strong style="color: var(--accent-brand);">✓</strong> Relevant industry citations</li>
-<li><strong style="color: var(--accent-brand);">✓</strong> Brand mentions and entity grounding</li>
+<li><strong style="color: #3F7504;">✓</strong> High-authority editorial backlinks</li>
+<li><strong style="color: #3F7504;">✓</strong> Relevant industry citations</li>
+<li><strong style="color: #3F7504;">✓</strong> Brand mentions and entity grounding</li>
 </ul>
 </div>
 <div class="card-dark-feature">
 <h3 class="feature-card-title">4. Local SEO &amp; Google Maps</h3>
 <p class="feature-card-desc" style="margin-bottom: 16px;">Helps your business capture nearby customers in Lahore, Karachi, Islamabad, Rawalpindi, and Multan.</p>
 <ul style="list-style: none; font-size: 13.5px; color: var(--text-body); line-height: 1.8;">
-<li><strong style="color: var(--accent-brand);">✓</strong> Google Business Profile verification &amp; ranking</li>
-<li><strong style="color: var(--accent-brand);">✓</strong> Local citation consistency (NAP)</li>
-<li><strong style="color: var(--accent-brand);">✓</strong> Location landing page optimization</li>
+<li><strong style="color: #3F7504;">✓</strong> Google Business Profile verification &amp; ranking</li>
+<li><strong style="color: #3F7504;">✓</strong> Local citation consistency (NAP)</li>
+<li><strong style="color: #3F7504;">✓</strong> Location landing page optimization</li>
 </ul>
 </div>
 <div class="card-dark-feature">
 <h3 class="feature-card-title">5. Technical SEO &amp; CWV</h3>
 <p class="feature-card-desc" style="margin-bottom: 16px;">Resolves indexing bottlenecks, fixes mobile usability flaws, and optimizes sub-second server response.</p>
 <ul style="list-style: none; font-size: 13.5px; color: var(--text-body); line-height: 1.8;">
-<li><strong style="color: var(--accent-brand);">✓</strong> Canonical tags, robots.txt &amp; XML sitemaps</li>
-<li><strong style="color: var(--accent-brand);">✓</strong> Schema.org JSON-LD structured data</li>
-<li><strong style="color: var(--accent-brand);">✓</strong> Crawl error &amp; 404 redirect resolution</li>
+<li><strong style="color: #3F7504;">✓</strong> Canonical tags, robots.txt &amp; XML sitemaps</li>
+<li><strong style="color: #3F7504;">✓</strong> Schema.org JSON-LD structured data</li>
+<li><strong style="color: #3F7504;">✓</strong> Crawl error &amp; 404 redirect resolution</li>
 </ul>
 </div>
 <div class="card-dark-feature">
 <h3 class="feature-card-title">6. SEO Audit &amp; Strategy</h3>
 <p class="feature-card-desc" style="margin-bottom: 16px;">Clear snapshots of where your SEO stands with a step-by-step action plan for organic growth.</p>
 <ul style="list-style: none; font-size: 13.5px; color: var(--text-body); line-height: 1.8;">
-<li><strong style="color: var(--accent-brand);">✓</strong> Comprehensive 80-point technical audit</li>
-<li><strong style="color: var(--accent-brand);">✓</strong> 6-month prioritized implementation roadmap</li>
-<li><strong style="color: var(--accent-brand);">✓</strong> Monthly executive ranking reports</li>
+<li><strong style="color: #3F7504;">✓</strong> Comprehensive 80-point technical audit</li>
+<li><strong style="color: #3F7504;">✓</strong> 6-month prioritized implementation roadmap</li>
+<li><strong style="color: #3F7504;">✓</strong> Monthly executive ranking reports</li>
 </ul>
 </div>
 </div>
@@ -1228,7 +1179,7 @@
 </div>
 <div class="proof-content">
 <div>
-<span style="font-size: 11px; font-weight: 700; color: var(--accent-brand); text-transform: uppercase; letter-spacing: 0.5px;">IMMIGRATION &amp; VISA NICHE</span>
+<span style="font-size: 11px; font-weight: 700; color: #3F7504; text-transform: uppercase; letter-spacing: 0.5px;">IMMIGRATION &amp; VISA NICHE</span>
 <h3 class="feature-card-title" style="font-size: 19px; margin-top: 6px;">Visa Consultancy Karachi</h3>
 <p class="feature-card-desc" style="font-size: 14px; margin-bottom: 16px;">Achieved a 310% increase in qualified student and work visa inquiries from Google organic search in 5 months.</p>
 </div>
@@ -1244,7 +1195,7 @@
 </div>
 <div class="proof-content">
 <div>
-<span style="font-size: 11px; font-weight: 700; color: var(--accent-brand); text-transform: uppercase; letter-spacing: 0.5px;">ACADEMIC &amp; E-LEARNING</span>
+<span style="font-size: 11px; font-weight: 700; color: #3F7504; text-transform: uppercase; letter-spacing: 0.5px;">ACADEMIC &amp; E-LEARNING</span>
 <h3 class="feature-card-title" style="font-size: 19px; margin-top: 6px;">Education Platform Lahore</h3>
 <p class="feature-card-desc" style="font-size: 14px; margin-bottom: 16px;">Generated 4.2x organic signups for professional courses via Course Schema and localized academy rankings.</p>
 </div>
@@ -1260,7 +1211,7 @@
 </div>
 <div class="proof-content">
 <div>
-<span style="font-size: 11px; font-weight: 700; color: var(--accent-brand); text-transform: uppercase; letter-spacing: 0.5px;">ECOMMERCE BRAND</span>
+<span style="font-size: 11px; font-weight: 700; color: #3F7504; text-transform: uppercase; letter-spacing: 0.5px;">ECOMMERCE BRAND</span>
 <h3 class="feature-card-title" style="font-size: 19px; margin-top: 6px;">National eCommerce Store</h3>
 <p class="feature-card-desc" style="font-size: 14px; margin-bottom: 16px;">Ranked for category commercial keywords across Pakistan, reducing paid advertising dependencies by 65%.</p>
 </div>
@@ -1275,7 +1226,7 @@
 <!-- ==========================================================================
          CUSTOM WORDPRESS DEVELOPMENT CTA BANNER
          ========================================================================== -->
-<section style="background: linear-gradient(135deg, #090E17 0%, #121927 100%); padding: 80px 0; border-top: 1px solid var(--bg-dark-border); border-bottom: 1px solid var(--bg-dark-border); position: relative;">
+<section style="background: linear-gradient(135deg, #F6F8FB 0%, #F6F8FB 100%); padding: 80px 0; border-top: 1px solid var(--bg-dark-border); border-bottom: 1px solid var(--bg-dark-border); position: relative;">
 <div class="container">
 <div class="pak-split-grid" style="display: grid; grid-template-columns: 1.1fr 0.9fr; gap: 48px; align-items: center;">
 <div>
@@ -1293,29 +1244,29 @@
 </div>
 </div>
 <!-- Feature Stack -->
-<div style="background: var(--bg-dark-card); border: 1px solid var(--bg-dark-border); border-radius: var(--radius-lg); padding: 32px; box-shadow: 0 20px 40px rgba(0,0,0,0.4);">
-<div style="font-size: 12px; font-weight: 700; color: var(--accent-brand); text-transform: uppercase; letter-spacing: 1px; margin-bottom: 20px;">
+<div style="background: var(--bg-dark-card); border: 1px solid var(--bg-dark-border); border-radius: var(--radius-lg); padding: 32px; box-shadow: 0 20px 40px rgba(15,23,42,0.088);">
+<div style="font-size: 12px; font-weight: 700; color: #3F7504; text-transform: uppercase; letter-spacing: 1px; margin-bottom: 20px;">
               WORDPRESS PERFORMANCE STANDARDS
             </div>
 <div style="display: flex; flex-direction: column; gap: 20px;">
 <div style="display: flex; gap: 16px; align-items: flex-start;">
-<div style="background: rgba(163, 234, 67, 0.12); color: var(--accent-brand); width: 38px; height: 38px; border-radius: 10px; display: flex; align-items: center; justify-content: center; font-weight: bold; flex-shrink: 0;"><svg aria-hidden="true" fill="none" height="18" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" viewbox="0 0 24 24" width="18"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"></polygon></svg></div>
+<div style="background: rgba(163, 234, 67, 0.12); color: #3F7504; width: 38px; height: 38px; border-radius: 10px; display: flex; align-items: center; justify-content: center; font-weight: bold; flex-shrink: 0;"><svg aria-hidden="true" fill="none" height="18" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" viewbox="0 0 24 24" width="18"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"></polygon></svg></div>
 <div>
-<h3 style="font-size: 16px; font-weight: 700; color: #FFFFFF; margin-bottom: 4px;">98%+ Google PageSpeed Scores</h3>
+<h3 style="font-size: 16px; font-weight: 700; color: #0F172A; margin-bottom: 4px;">98%+ Google PageSpeed Scores</h3>
 <p style="font-size: 13.5px; color: var(--text-muted); line-height: 1.5;">Clean PHP templates without bloated site-builder code for sub-second load times.</p>
 </div>
 </div>
 <div style="display: flex; gap: 16px; align-items: flex-start;">
-<div style="background: rgba(163, 234, 67, 0.12); color: var(--accent-brand); width: 38px; height: 38px; border-radius: 10px; display: flex; align-items: center; justify-content: center; font-weight: bold; flex-shrink: 0;"><svg aria-hidden="true" fill="none" height="18" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" viewbox="0 0 24 24" width="18"><rect height="20" rx="2" ry="2" width="14" x="5" y="2"></rect><line x1="12" x2="12.01" y1="18" y2="18"></line></svg></div>
+<div style="background: rgba(163, 234, 67, 0.12); color: #3F7504; width: 38px; height: 38px; border-radius: 10px; display: flex; align-items: center; justify-content: center; font-weight: bold; flex-shrink: 0;"><svg aria-hidden="true" fill="none" height="18" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" viewbox="0 0 24 24" width="18"><rect height="20" rx="2" ry="2" width="14" x="5" y="2"></rect><line x1="12" x2="12.01" y1="18" y2="18"></line></svg></div>
 <div>
-<h3 style="font-size: 16px; font-weight: 700; color: #FFFFFF; margin-bottom: 4px;">100% Mobile Fluidity</h3>
+<h3 style="font-size: 16px; font-weight: 700; color: #0F172A; margin-bottom: 4px;">100% Mobile Fluidity</h3>
 <p style="font-size: 13.5px; color: var(--text-muted); line-height: 1.5;">Pixel-perfect mobile interfaces tailored for Pakistan's 85%+ smartphone web traffic.</p>
 </div>
 </div>
 <div style="display: flex; gap: 16px; align-items: flex-start;">
-<div style="background: rgba(163, 234, 67, 0.12); color: var(--accent-brand); width: 38px; height: 38px; border-radius: 10px; display: flex; align-items: center; justify-content: center; font-weight: bold; flex-shrink: 0;"><svg aria-hidden="true" fill="none" height="18" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" viewbox="0 0 24 24" width="18"><circle cx="12" cy="12" r="9"></circle><circle cx="12" cy="12" r="5"></circle><circle cx="12" cy="12" r="1"></circle></svg></div>
+<div style="background: rgba(163, 234, 67, 0.12); color: #3F7504; width: 38px; height: 38px; border-radius: 10px; display: flex; align-items: center; justify-content: center; font-weight: bold; flex-shrink: 0;"><svg aria-hidden="true" fill="none" height="18" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" viewbox="0 0 24 24" width="18"><circle cx="12" cy="12" r="9"></circle><circle cx="12" cy="12" r="5"></circle><circle cx="12" cy="12" r="1"></circle></svg></div>
 <div>
-<h3 style="font-size: 16px; font-weight: 700; color: #FFFFFF; margin-bottom: 4px;">Pre-Optimized Search Engine Setup</h3>
+<h3 style="font-size: 16px; font-weight: 700; color: #0F172A; margin-bottom: 4px;">Pre-Optimized Search Engine Setup</h3>
 <p style="font-size: 13.5px; color: var(--text-muted); line-height: 1.5;">Built-in JSON-LD Schema markup, clean permalinks, and dynamic sitemaps.</p>
 </div>
 </div>
@@ -1340,7 +1291,7 @@
 <!-- Niche 1 -->
 <div class="card-dark-feature" style="border-top: 4px solid var(--accent-brand);">
 <div>
-<span style="background: rgba(163, 234, 67, 0.12); color: var(--accent-brand); font-size: 11.5px; font-weight: 700; padding: 4px 12px; border-radius: 20px; text-transform: uppercase; display: inline-block; margin-bottom: 16px;">
+<span style="background: rgba(163, 234, 67, 0.12); color: #3F7504; font-size: 11.5px; font-weight: 700; padding: 4px 12px; border-radius: 20px; text-transform: uppercase; display: inline-block; margin-bottom: 16px;">
                 SPECIALIZATION NICHE #1
               </span>
 <h3 class="feature-card-title" style="font-size: 22px;">Study Abroad &amp; Visa Consultancy SEO</h3>
@@ -1348,9 +1299,9 @@
                 Specialized lead generation architecture for immigration lawyers, student visa advisors, and work permit consultants across Pakistan.
               </p>
 <ul style="list-style: none; font-size: 14px; color: var(--text-body); line-height: 2; margin-bottom: 24px;">
-<li><strong style="color: var(--accent-brand);">✓</strong> Target high-intent student visa search queries</li>
-<li><strong style="color: var(--accent-brand);">✓</strong> Country-specific landing pages (UK, Canada, Australia)</li>
-<li><strong style="color: var(--accent-brand);">✓</strong> Direct WhatsApp and consult call conversion funnels</li>
+<li><strong style="color: #3F7504;">✓</strong> Target high-intent student visa search queries</li>
+<li><strong style="color: #3F7504;">✓</strong> Country-specific landing pages (UK, Canada, Australia)</li>
+<li><strong style="color: #3F7504;">✓</strong> Direct WhatsApp and consult call conversion funnels</li>
 </ul>
 </div>
 <a class="btn btn-lime" href="/seo-services-visa-consultancy" style="width: 100%;">
@@ -1360,7 +1311,7 @@
 <!-- Niche 2 -->
 <div class="card-dark-feature" style="border-top: 4px solid #38BDF8;">
 <div>
-<span style="background: rgba(56, 189, 248, 0.12); color: #38BDF8; font-size: 11.5px; font-weight: 700; padding: 4px 12px; border-radius: 20px; text-transform: uppercase; display: inline-block; margin-bottom: 16px;">
+<span style="background: rgba(56, 189, 248, 0.12); color: #0369A1; font-size: 11.5px; font-weight: 700; padding: 4px 12px; border-radius: 20px; text-transform: uppercase; display: inline-block; margin-bottom: 16px;">
                 SPECIALIZATION NICHE #2
               </span>
 <h3 class="feature-card-title" style="font-size: 22px;">Education Institutes &amp; E-Learning SEO</h3>
@@ -1368,12 +1319,12 @@
                 Driving qualified course admissions, prospectus requests, and brand trust for private academies, colleges, and training portals.
               </p>
 <ul style="list-style: none; font-size: 14px; color: var(--text-body); line-height: 2; margin-bottom: 24px;">
-<li><strong style="color: #38BDF8;">✓</strong> Course Schema and academic structured data</li>
-<li><strong style="color: #38BDF8;">✓</strong> Local Google Maps visibility for physical campuses</li>
-<li><strong style="color: #38BDF8;">✓</strong> High-converting admission funnel architecture</li>
+<li><strong style="color: #0369A1;">✓</strong> Course Schema and academic structured data</li>
+<li><strong style="color: #0369A1;">✓</strong> Local Google Maps visibility for physical campuses</li>
+<li><strong style="color: #0369A1;">✓</strong> High-converting admission funnel architecture</li>
 </ul>
 </div>
-<a class="btn btn-outline" href="/seo-services-education" style="width: 100%; border-color: #38BDF8; color: #38BDF8 !important;">
+<a class="btn btn-outline" href="/seo-services-education" style="width: 100%; border-color: #38BDF8; color: #0369A1 !important;">
               Explore Education SEO →
             </a>
 </div>

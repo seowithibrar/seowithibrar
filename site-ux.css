@@ -289,3 +289,16 @@ a[href*="maps.app.goo.gl"], a[href*="linkedin.com"][style], a[href*="youtube.com
     display: none;
   }
 }
+
+/* --------------------------------------------------------------------------
+   Light theme polish (2026-12-24)
+   Body content is light; header, footer, drawer and modals stay dark.
+   Dark pills that sit on photos keep a lime dot.
+   -------------------------------------------------------------------------- */
+.proof-verified-pill .text-lime,
+.lahore-photo-pill .text-lime,
+.visa-photo-pill .text-lime,
+.edu-photo-pill .text-lime,
+.wp-photo-pill .text-lime {
+  color: #A3EA43;
+}
